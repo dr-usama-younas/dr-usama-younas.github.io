@@ -1,0 +1,88 @@
+/*
+ * Design direction: "Daylight Pediatrics".
+ * Grounded in Dr. Usama Younas's own clinical identity: pure luminous white canvas, deep clinical
+ * sapphire navy ink, pediatric cobalt blue actions, calm immunization aqua-teal, and warm amber stars.
+ *
+ * Only the token NAMES below are the contract; every pair is verified with scripts/contrast.mjs.
+ */
+
+@theme {
+  /* colour (oklch): luminous daylight white + layered clinical blues */
+  --color-bg: oklch(1 0 0);
+  --color-surface: oklch(0.974 0.01 244);
+  --color-surface-2: oklch(0.938 0.024 246);
+  --color-fg: oklch(0.22 0.056 258);
+  --color-muted: oklch(0.45 0.038 252);
+  --color-line: oklch(0.89 0.02 246);
+  --color-accent: oklch(0.505 0.195 256);
+  --color-accent-fg: oklch(0.995 0.002 245);
+  --color-accent-soft: oklch(0.946 0.028 252);
+  --color-secondary: oklch(0.51 0.115 206);
+  --color-secondary-fg: oklch(0.995 0.002 206);
+  --color-secondary-soft: oklch(0.95 0.024 204);
+  --color-success: oklch(0.47 0.125 155);
+  --color-warning: oklch(0.555 0.145 72);
+  --color-danger: oklch(0.5 0.19 26);
+  --color-focus: oklch(0.505 0.195 256);
+
+  /* drawing colours, from the clinic's own logo: sunshine heart, teal cross, warm coral. Used in artwork only. */
+  --color-sun: oklch(0.83 0.155 82);
+  --color-sun-soft: oklch(0.955 0.055 90);
+  --color-coral: oklch(0.69 0.17 30);
+  --color-coral-soft: oklch(0.94 0.035 28);
+  --color-skin: oklch(0.8 0.075 58);
+
+
+  /* type families (imported in fonts.css) */
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Source Sans 3 Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Source Sans 3 Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Urdu: the full Nastaliq for the Urdu page, a small cut of it for the footer line */
+  --font-urdu: "Noto Nastaliq Urdu Variable", "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif;
+  --font-urdu-short: "Urdu Footer", "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif;
+
+  /* fluid type scale: readable floor (body >= 16px, nothing small below 14px for body prose) */
+  --text-xs: clamp(0.875rem, 0.855rem + 0.08vw, 0.9375rem);
+  --text-xs--line-height: 1.5;
+  --text-sm: clamp(0.9375rem, 0.915rem + 0.1vw, 1rem);
+  --text-sm--line-height: 1.55;
+  --text-base: clamp(1rem, 0.98rem + 0.14vw, 1.0625rem);
+  --text-base--line-height: 1.65;
+  --text-lg: clamp(1.125rem, 1.08rem + 0.25vw, 1.25rem);
+  --text-lg--line-height: 1.55;
+  --text-xl: clamp(1.25rem, 1.18rem + 0.4vw, 1.5rem);
+  --text-xl--line-height: 1.38;
+  --text-2xl: clamp(1.5rem, 1.32rem + 0.9vw, 1.875rem);
+  --text-2xl--line-height: 1.25;
+  --text-3xl: clamp(1.875rem, 1.55rem + 1.6vw, 2.5rem);
+  --text-3xl--line-height: 1.15;
+  --text-4xl: clamp(2.25rem, 1.75rem + 2.4vw, 3.25rem);
+  --text-4xl--line-height: 1.08;
+  --text-5xl: clamp(2.75rem, 2.05rem + 3.4vw, 4.25rem);
+  --text-5xl--line-height: 1.04;
+  --text-hero: clamp(3rem, 2rem + 4.8vw, 5.25rem);
+  --text-hero--line-height: 1.0;
+
+  /* geometry: welcoming, modern pediatric curvature by role */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* elevation: cool sapphire daylight depth for 2.5D spatial layers */
+  --shadow-sm: 0 2px 8px -2px oklch(0.22 0.056 258 / 0.07), 0 1px 2px oklch(0.22 0.056 258 / 0.04);
+  --shadow-md: 0 14px 34px -12px oklch(0.22 0.056 258 / 0.14), 0 4px 10px -4px oklch(0.505 0.195 256 / 0.08);
+  --shadow-lg: 0 28px 64px -20px oklch(0.22 0.056 258 / 0.2), 0 10px 24px -10px oklch(0.505 0.195 256 / 0.12);
+
+  /* motion: crisp deceleration, no overshoot bounce */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --duration-fast: 140ms;
+  --duration-base: 240ms;
+  --duration-slow: 460ms;
+
+  /* rhythm */
+  --spacing-section: clamp(3.75rem, 2.5rem + 5.2vw, 7rem);
+}

@@ -1,0 +1,90 @@
+# Publishes the site to GitHub Pages every time you push to main (or master), and when you press
+# "Run workflow" in the Actions tab. Works for both kinds of Pages site without any edit:
+#   - a profile site:  repository named <username>.github.io  ->  https://<username>.github.io/
+#   - a project site:  any other repository name              ->  https://<username>.github.io/<repository>/
+#   - a custom domain set under Settings > Pages is picked up automatically.
+# One-time setup in the repository: Settings > Pages > Build and deployment > Source: "GitHub Actions".
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; a newer push waits for the running one instead of cutting it off halfway.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      # pnpm's version comes from "packageManager" in package.json, so it cannot drift from your machine.
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install the dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Asks GitHub where this site will live (profile site, project site or custom domain).
+      - name: Find the site address
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Set the site address for the build
+        env:
+          ORIGIN: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          # Until a custom domain's certificate is ready GitHub reports it as http://. The addresses written
+          # into the pages (canonical links, sitemap, search data) must be https from the first day.
+          ORIGIN="${ORIGIN/#http:/https:}"
+          {
+            echo "VITE_APP_URL=${ORIGIN}"
+            echo "VITE_BASE=${BASE_PATH}/"
+            echo "VITE_TRAILING_SLASH=true"
+          } >> "$GITHUB_ENV"
+          echo "Building for ${ORIGIN}${BASE_PATH}/"
+
+      - name: Check the code
+        run: pnpm lint
+
+      - name: Build the site
+        run: pnpm build
+
+      # Stops the deploy if any address, link, icon or file in the built site is wrong.
+      - name: Check the built site
+        run: node tools/verify-dist.mjs
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

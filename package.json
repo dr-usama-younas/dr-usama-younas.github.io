@@ -1,0 +1,55 @@
+{
+  "name": "usama-website",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && NODE_ENV=production vite build && NODE_ENV=production vite build --ssr src/entry-server.tsx --outDir .ssr && node scripts/prerender.ts && node tools/agent-files.mjs",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "lint": "node scripts/lint.ts",
+    "verify:dist": "node tools/verify-dist.mjs"
+  },
+  "dependencies": {
+    "@fal-ai/client": "^1.10.1",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/noto-nastaliq-urdu": "^5.3.1",
+    "@fontsource-variable/source-sans-3": "^5.3.2",
+    "@fontsource/dm-mono": "^5.3.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.52.0",
+    "radix-ui": "^1.7.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "react-router": "^8.4.0",
+    "tailwind-merge": "^3.7.0"
+  },
+  "devDependencies": {
+    "@mixmark-io/domino": "^2.3.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "playwright": "^1.66.0",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.3",
+    "turndown": "^7.2.5",
+    "turndown-plugin-gfm": "^1.0.2",
+    "typescript": "~5.9.3",
+    "vite": "^8.3.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

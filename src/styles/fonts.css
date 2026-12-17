@@ -1,0 +1,21 @@
+/*
+ * Two families only, imported from npm packages (zero runtime Google Fonts requests).
+ * Bricolage Grotesque Variable: sculpted, warm humanist display voice for headings and brand mark.
+ * Source Sans 3 Variable: healthcare-grade legibility for body text, schedules, fees and controls.
+ */
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/source-sans-3";
+
+/*
+ * Urdu, set in Nastaliq, the script Urdu readers expect. The full face (240 KB) is declared here but is
+ * only downloaded by a page that uses it, which is the Urdu page. The small footer face is added by
+ * src/lib/urdu-font.ts when the footer comes near the screen.
+ */
+@font-face {
+  font-family: "Noto Nastaliq Urdu Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url("../../node_modules/@fontsource-variable/noto-nastaliq-urdu/files/noto-nastaliq-urdu-arabic-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}

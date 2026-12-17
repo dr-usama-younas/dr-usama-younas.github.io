@@ -1,0 +1,33 @@
+{
+  "id": "./",
+  "name": "Dr. Usama Younas, Child Specialist",
+  "short_name": "Dr. Usama",
+  "description": "Child specialist and vaccination centre in Bahria Orchard, Lahore. Hours, vaccine schedule, parent guides and a way to reach the clinic.",
+  "lang": "en-PK",
+  "dir": "ltr",
+  "start_url": "./?source=app",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "categories": ["health", "medical"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Book a visit", "short_name": "Book", "url": "./book/?source=shortcut", "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Address and hours", "short_name": "Visit", "url": "./visit/?source=shortcut", "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Vaccine schedule", "short_name": "Vaccines", "url": "./vaccination/?source=shortcut", "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Parent guides", "short_name": "Guides", "url": "./guides/?source=shortcut", "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ],
+  "screenshots": [
+    { "src": "screenshots/phone-home.webp", "sizes": "390x844", "type": "image/webp", "form_factor": "narrow", "label": "The doctor, today's opening status and how to reach the clinic" },
+    { "src": "screenshots/phone-vaccination.webp", "sizes": "390x844", "type": "image/webp", "form_factor": "narrow", "label": "The vaccine schedule, age by age" },
+    { "src": "screenshots/wide-home.webp", "sizes": "1280x720", "type": "image/webp", "form_factor": "wide", "label": "The clinic's home page" },
+    { "src": "screenshots/wide-vaccination.webp", "sizes": "1280x720", "type": "image/webp", "form_factor": "wide", "label": "The vaccine schedule, age by age" }
+  ]
+}

@@ -1,0 +1,27 @@
+# dependencies and build output
+node_modules/
+dist/
+.ssr/
+.vite/
+*.tsbuildinfo
+
+# dependency cache used to seed sandboxes (see ../scripts/prepare-cache.ts)
+.cache/
+
+# secrets and local settings: never commit these
+.env
+.env.*
+!.env.example
+
+# macOS and editors
+.DS_Store
+.idea/
+.vscode/
+
+# Working notes and tools' instructions that are not part of the website. .app-notes holds personal
+# reference photos, test pictures, screenshots and private notes. The site needs none of it: the
+# finished pictures are already in public/assets.
+.app-notes/
+AGENTS.md
+STANDALONE.md
+template.json
