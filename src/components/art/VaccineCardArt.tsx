@@ -27,7 +27,7 @@ export function VaccineCardArt({ className }: { className?: string }) {
             </text>
             <path d="M184 14h70" className="stroke-line" strokeWidth="5" />
             {row.done ? (
-              <g className="art-stamp" style={{ animationDelay: `${300 + i * 180}ms` }} transform="rotate(-8 298 12)">
+              <g className="art-stamp" style={{ animationDelay: `${300 + i * 180}ms` }}>
                 <circle cx="298" cy="12" r="13" className="fill-secondary-soft stroke-secondary" strokeWidth="2.6" />
                 <path d="M292 12l4.500 4.500 8-9" className="stroke-secondary" strokeWidth="3" />
               </g>

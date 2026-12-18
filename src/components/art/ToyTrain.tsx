@@ -29,9 +29,9 @@ function Block({ x, y, tone, letter }: { x: number; y: number; tone: string; let
 export function ToyTrain({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 1440 96"
+      viewBox="0 -18 1440 118"
       preserveAspectRatio="xMidYMax slice"
-      className={cn("pointer-events-none block h-16 w-full overflow-hidden sm:h-24", className)}
+      className={cn("pointer-events-none block h-[max(5.5rem,8.2vw)] w-full overflow-hidden", className)}
       fill="none"
       strokeLinecap="round"
       strokeLinejoin="round"
