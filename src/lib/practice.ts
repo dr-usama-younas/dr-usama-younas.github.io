@@ -366,7 +366,7 @@ export const parentGuides: ParentGuide[] = [
 export const verifiedReviews = [
   {
     name: "Muhammad Ahmed Ghani",
-    role: "Senior AI Engineer",
+    role: "Senior AI Engineer (ahmedghani.com)",
     text: "He is one of the best and most knowledgeable doctor as per the experience. He knows about taking patient histories, interacting with patients, and prescribing the appropriate medication. He handles clients professionally, Allah has given shifa in his hands. I highly recommend him.",
   },
   {
