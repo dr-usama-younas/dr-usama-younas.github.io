@@ -23,8 +23,8 @@ export function Hero() {
             priority
             ratio="square"
             className="size-full md:aspect-[4/5]"
-            /* The small square zooms in on the face; wider screens show the whole photograph. */
-            imgClassName="origin-[50%_28%] scale-150 md:scale-100"
+            /* On a phone the square is slightly zoomed so the whole head and shoulders fit; wider screens show it all. */
+            imgClassName="origin-[50%_30%] scale-110 md:scale-100"
           />
         </div>
 
