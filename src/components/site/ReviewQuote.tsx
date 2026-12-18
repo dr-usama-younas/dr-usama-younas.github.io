@@ -13,7 +13,7 @@ export type QuoteTone = keyof typeof tones;
 /** One Google review quoted as written, set as what it is: something a parent said. */
 export function ReviewQuote({ name, text, topic, role, tone = "sky" }: { name: string; text: string; topic?: string; role?: string; tone?: QuoteTone }) {
   return (
-    <figure className="flex h-full flex-col">
+    <figure data-fx="card" className="flex h-full flex-col">
       <blockquote className={cn("flex-1 rounded-xl p-6 text-pretty sm:p-7", tones[tone].box)}>
         <Stars className="text-lg" />
         <p className="mt-3 text-lg leading-relaxed text-fg">“{text}”</p>

@@ -3,6 +3,7 @@ import { MobileActionBar } from "@/components/site/MobileActionBar";
 import { Toaster } from "@/components/ui/toast";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { registerAgentTools } from "@/lib/agent-tools";
+import { Immersive } from "@/components/motion/Immersive";
 import { Footer } from "./Footer";
 import { NavBar } from "./NavBar";
 import { ScrollManager } from "./ScrollManager";
@@ -24,6 +25,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <MobileActionBar />
       <Toaster />
       <ScrollManager />
+      <Immersive />
     </TooltipProvider>
   );
 }

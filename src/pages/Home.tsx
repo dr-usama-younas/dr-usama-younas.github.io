@@ -62,7 +62,7 @@ function VisitSteps() {
       <SectionHead title="How a visit goes" />
       <ol className="mt-8 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
         {visit.map((step, index) => (
-          <li key={step.title} className="border-t-2 border-fg/85 py-5">
+          <li key={step.title} data-fx="card" className="border-t-2 border-fg/85 py-5">
             <span aria-hidden="true" className="font-display text-4xl font-bold tabular-nums text-accent">
               {index + 1}
             </span>
