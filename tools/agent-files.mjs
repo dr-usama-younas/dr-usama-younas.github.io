@@ -173,6 +173,10 @@ await writeFile(
     `- [All pages in one file](${url("/llms-full.txt")})`,
     `- [Clinic facts as JSON](${url("/clinic.json")})`,
     "",
+    "## Website credit",
+    "",
+    "- Website designed and built by [Muhammad Ahmed Ghani](https://ahmedghani.com) (ahmedghani.com).",
+    "",
   ].join("\n"),
 );
 
