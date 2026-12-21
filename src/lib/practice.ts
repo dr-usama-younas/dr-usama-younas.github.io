@@ -28,8 +28,8 @@ export const practice = {
   phoneE164: "+923080945326",
   phoneHref: "tel:+923080945326",
   whatsappNumber: "923080945326",
-  mapsUrl: "https://maps.app.goo.gl/mw3wj9FM5kGCsyzd8",
-  mapsEmbedUrl: "https://www.google.com/maps?q=31.3166543,74.2044169&z=17&output=embed",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Dr.%20Usama%20Younas%20(Child%20specialist)%20and%20Vaccination%20Center%20Bahria%20Orchard%20Lahore",
+  mapsEmbedUrl: "https://www.google.com/maps?q=Dr.%20Usama%20Younas%20(Child%20specialist)%20and%20Vaccination%20Center%20Bahria%20Orchard%20Lahore&z=18&output=embed",
   doctorLaneUrl: "https://doctorlane.pk/lahore/clinics/dr-usama-younas-child-specialist-lahore",
   geo: { lat: 31.3166543, lng: 74.2044169 },
   /** Daily clinic hours, Asia/Karachi. */
